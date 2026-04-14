@@ -7,8 +7,10 @@ import {
   LogOut,
   X,
 } from "lucide-react";
+import logo from "../assets/logo.png";
 
 const navItems = [
+// ... (omitting for brevity in TargetContent matching)
   {
     key: "projects",
     label: "Projects",
@@ -45,7 +47,7 @@ export default function Sidebar({ onClose }) {
       <div className="flex items-center justify-between px-3 py-4 md:px-4 md:py-5 lg:hidden">
         <img
           className="h-auto w-32 md:w-40 max-w-full"
-          src="/src/assets/logo.png"
+          src={logo}
           alt="Logo"
         />
         <button
@@ -60,7 +62,7 @@ export default function Sidebar({ onClose }) {
       <div className="hidden lg:block px-3 md:px-4 py-3 md:py-4">
         <img
           className="h-auto w-48 md:w-60 max-w-full"
-          src="/src/assets/logo.png"
+          src={logo}
           alt="Logo"
         />
       </div>

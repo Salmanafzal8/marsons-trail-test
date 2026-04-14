@@ -1,4 +1,6 @@
 import { useAppContext } from "../context/AppContext";
+import doctor from "../assets/doctor.png";
+import doctor2 from "../assets/appendicamice 3.png";
 
 export default function ProgressSection() {
   const { user } = useAppContext();
@@ -13,7 +15,7 @@ export default function ProgressSection() {
         <div className="flex items-center gap-4 md:gap-6 shrink-0">
           <div className="flex h-20 md:h-32 w-20 md:w-28 items-center justify-center text-4xl md:text-5xl backdrop-blur-sm">
             <img
-              src="/src/assets/doctor.png"
+              src={doctor}
               alt="doctor"
               className="w-full h-full object-cover"
             />
@@ -100,7 +102,7 @@ export default function ProgressSection() {
         </div>
         <div className="hidden sm:flex h-20 md:h-28 w-20 md:w-28 items-center justify-center rounded-full bg-white/20 text-4xl md:text-5xl backdrop-blur-sm shrink-0">
           <img
-            src="/src/assets/appendicamice 3.png"
+            src={doctor2}
             alt="doctor2"
             className="w-full h-full object-cover"
           />

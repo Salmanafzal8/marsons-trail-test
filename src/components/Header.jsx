@@ -1,5 +1,6 @@
 import { useAppContext } from "../context/AppContext";
 import { Menu, X } from "lucide-react";
+import headlogo from "../assets/headlogo.png";
 
 export default function Header({ onMenuClick }) {
   const { user, loading, error, sidebarOpen } = useAppContext();
@@ -37,7 +38,7 @@ export default function Header({ onMenuClick }) {
               </span>
               <img
                 className="w-10 h-10"
-                src="/src/assets/headlogo.png"
+                src={headlogo}
                 alt="coin image"
               />
             </div>
@@ -66,7 +67,7 @@ export default function Header({ onMenuClick }) {
             </span>
             <img
               className="w-10 h-10"
-              src="/src/assets/headlogo.png"
+              src={headlogo}
               alt="coin image"
             />
           </div>
