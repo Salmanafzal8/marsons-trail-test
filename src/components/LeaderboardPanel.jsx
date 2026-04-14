@@ -94,8 +94,8 @@ export default function LeaderboardPanel() {
           `}</style>
           <div className="p-4 md:p-2 flex-1 min-h-0 flex flex-col gap-2 md:gap-4">
             {topUser && <LeaderboardItem rank={1} entry={topUser} index={0} />}
-            <div className="space-y-2 md:space-y-3 flex-1 min-h-0 overflow-hidden">
-              {sorted.slice(1, 5).map((entry, index) => (
+            <div className="space-y-2 md:space-y-3 flex-1 min-h-0 overflow-y-auto pr-1 md:pr-2 scrollbar-blue">
+              {sorted.slice(1).map((entry, index) => (
                 <LeaderboardItem key={entry.id} rank={index + 2} entry={entry} index={index + 1} />
               ))}
             </div>

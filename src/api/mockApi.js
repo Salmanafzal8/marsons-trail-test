@@ -68,30 +68,6 @@ const _leaderboard = [
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
     rank: 2,
   },
-  {
-    id: "u3",
-    name: "Sam Rivera",
-    score: 1410,
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-    rank: 3,
-  },
-  {
-    id: "u4",
-    name: "Priya Nair",
-    score: 1250,
-    avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-    rank: 4,
-  },
-  {
-    id: "u5",
-    name: "Alex Kim",
-    score: 980,
-    avatar:
-      "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&q=80",
-    rank: 5,
-  },
 ];
 
 const _notes = [
@@ -132,9 +108,7 @@ export async function fetchLeaderboard() {
 
 export async function fetchNotes(projectId) {
   await delay(300);
-  return projectId
-    ? _notes.filter((n) => n.projectId === projectId)
-    : _notes;
+  return projectId ? _notes.filter((n) => n.projectId === projectId) : _notes;
 }
 
 export async function submitNotes(payload) {
