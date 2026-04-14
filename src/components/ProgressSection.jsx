@@ -10,7 +10,7 @@ export default function ProgressSection() {
   const currentXP = user?.xp ?? 650;
   const progress = ((currentXP - startXP) / (endXP - startXP)) * 100;
   return (
-    <section className="bg-gradient-to-r from-[#D1E9FF] via-[#8BBDF9] to-[#0E69D0] rounded-lg md:rounded-[10px] px-2 md:px-4 py-4 md:py-0 overflow-hidden relative">
+    <section className="bg-gradient-to-r from-[#D1E9FF] via-[#8BBDF9] to-[#0E69D0] rounded-lg md:rounded-[10px] px-2 md:px-4 py-4 md:py-6 overflow-hidden relative">
       <div className="relative z-10 flex flex-col gap-4 md:gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4 md:gap-6 shrink-0">
           <div className="flex h-20 md:h-32 w-20 md:w-28 items-center justify-center text-4xl md:text-5xl backdrop-blur-sm">

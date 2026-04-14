@@ -52,6 +52,17 @@ export default function Header({ onMenuClick }) {
       </div>
 
       <div className="hidden md:flex items-center justify-between gap-4">
+        <button
+          onClick={onMenuClick}
+          className="lg:hidden p-2 cursor-pointer hover:bg-gray-100 rounded-lg transition-colors shrink-0"
+          aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+        >
+          {sidebarOpen ? (
+            <X className="w-5 h-5 text-gray-700" />
+          ) : (
+            <Menu className="w-5 h-5 text-gray-700" />
+          )}
+        </button>
         <div className="flex-1 min-w-0">
           <h2 className="text-xl md:text-2xl text-gray-900 font-semibold truncate">
             Hello, {loading.user ? "there" : user?.name || "User"}!

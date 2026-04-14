@@ -55,15 +55,15 @@ export default function ProjectsPanel() {
   const { projects, selectedProject, setSelectedProject, loading, error } =
     useAppContext();
   return (
-    <section className="h-full flex flex-col overflow-hidden rounded bg-white p-2">
+    <section className="lg:h-full lg:min-h-[500px] flex flex-col overflow-hidden rounded bg-white p-2 pb-4 md:pb-6 min-h-0">
       <div className="mb-4 md:mb-2 shrink-0">
         <h3 className="text-lg md:text-xl font-bold text-[#0088CC] tracking-tight uppercase">
           Projects
         </h3>
       </div>
-      <div className="flex-1 space-y-3 md:space-y-4 overflow-hidden flex flex-col">
+      <div className="lg:flex-1 space-y-3 md:space-y-4 overflow-hidden flex flex-col">
         {loading.projects ? (
-          <div className="flex-1 space-y-3 md:space-y-4">
+          <div className="lg:flex-1 space-y-3 md:space-y-4">
             {Array.from({ length: 4 }).map((_, index) => (
               <div
                 key={index}
@@ -76,7 +76,7 @@ export default function ProjectsPanel() {
             Unable to load projects
           </p>
         ) : (
-          <div className="flex-1 flex flex-col gap-2 md:gap-3 overflow-y-auto pr-2 md:pr-4 scrollbar-blue">
+          <div className="h-72 md:h-96 lg:h-auto lg:flex-1 flex flex-col gap-2 md:gap-3 overflow-y-auto pr-2 md:pr-4 scrollbar-blue">
             {projects.map((project) => (
               <ProjectCard
                 key={project.id}

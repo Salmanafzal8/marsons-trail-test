@@ -60,9 +60,9 @@ export default function LeaderboardPanel() {
   const topUser = sorted[0];
 
   return (
-    <section className="rounded-2xl md:rounded-3xl bg-gradient-to-br from-indigo-950 to-blue-900 pt-4 md:pt-8  text-white flex flex-col h-full">
+    <section className="rounded-2xl md:rounded-3xl bg-gradient-to-br from-indigo-950 to-blue-900 pt-4 md:pt-8 pb-4 md:pb-6 text-white flex flex-col h-80 md:h-auto md:min-h-[450px] lg:h-full lg:min-h-[500px] lg:flex-1 min-h-0 overflow-hidden">
       <div className="mb-4 md:mb-4 border-[1px] m-1 md:m-0 border-[#F3A222] rounded-xl md:rounded-none px-8 xl:px-28  text-center shrink-0">
-        <h3 className="text-base w-full] text-center p-2 md:p-4 flex items-center justify-center text-md md:text-3xl font-[500] text-white tracking-[0.1em] uppercase">
+        <h3 className="text-base w-full text-center p-2 md:p-4 flex items-center justify-center text-md md:text-3xl font-[500] text-white tracking-[0.1em] uppercase">
           Leaderboard
         </h3>
       </div>
@@ -92,9 +92,9 @@ export default function LeaderboardPanel() {
               animation: lbSlideUp 0.35s ease forwards;
             }
           `}</style>
-          <div className="p-4 md:p-2 flex-1 min-h-0 flex flex-col gap-2 md:gap-4">
+          <div className="p-4 md:p-2 lg:flex-1 min-h-0 flex flex-col gap-2 md:gap-4">
             {topUser && <LeaderboardItem rank={1} entry={topUser} index={0} />}
-            <div className="space-y-2 md:space-y-3 flex-1 min-h-0 overflow-y-auto pr-1 md:pr-2 scrollbar-blue">
+            <div className="h-48 md:h-72 lg:h-auto space-y-2 md:space-y-3 lg:flex-1 min-h-0 overflow-y-auto pr-1 md:pr-2 scrollbar-blue">
               {sorted.slice(1).map((entry, index) => (
                 <LeaderboardItem key={entry.id} rank={index + 2} entry={entry} index={index + 1} />
               ))}

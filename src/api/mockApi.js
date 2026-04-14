@@ -68,6 +68,31 @@ const _leaderboard = [
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
     rank: 2,
   },
+  {
+    id: "u1",
+    name: "Jordan Lee",
+    score: 1890,
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+    rank: 1,
+  },
+  {
+    id: "u2",
+    name: "Mia Chen",
+    score: 1630,
+    avatar:
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
+    rank: 2,
+  },
+    {
+      id: "u1",
+      name: "Jordan Lee",
+      score: 1890,
+      avatar:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+      rank: 1,
+    },
+
 ];
 
 const _notes = [
