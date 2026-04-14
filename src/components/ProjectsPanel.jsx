@@ -1,0 +1,69 @@
+import { memo } from "react";
+import { useAppContext } from "../context/AppContext";
+
+const ProjectCard = memo(function ProjectCard({ project, active, onSelect }) {
+  const { user } = useAppContext();
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(project)}
+      className={`w-full text-left bg-[#99999926] rounded-lg md:rounded-xl border border-gray-100 shrink-0 transition-colors ${
+        active
+          ? "bg-blue-50 border-blue-200"
+          : "bg-[#99999926] hover:bg-gray-100"
+      }`}
+    >
+      <div className="h-20 md:h-[100px] p-3 md:p-5 ">
+        <div className="flex items-center gap-2 mb-1">
+          <div className="flex items-center gap-3 md:gap-6 p-0.5 bg-blue-200 rounded-full shrink-0">
+            <img
+              src={user?.avatar}
+              alt="avatar"
+              className="h-6 md:h-8 w-6 md:w-8 rounded-full object-cover border-2 border-gray-200"
+            />
+          </div>
+          <h3 className="text-sm md:text-[18px] font-[900] text-[#0088CC] truncate">
+            {project.title}
+          </h3>
+        </div>
+        <p className="text-xs md:text-sm text-gray-600 line-clamp-2">
+          {project.description}
+        </p>
+      </div>
+    </button>
+  );
+});
+
+export default function ProjectsPanel() {
+  const { projects, selectedProject, setSelectedProject, loading, error } =
+    useAppContext();
+  return (
+    <section className=" min-h-4 overflow-hidden bg-white">
+      <div className="space-y-3 md:space-y-4 overflow-hidden">
+        {loading.projects ? (
+          Array.from({ length: 4 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-20 md:h-24 rounded-lg md:rounded-2xl bg-gray-200 animate-pulse"
+            />
+          ))
+        ) : error.projects ? (
+          <p className="rounded-lg md:rounded-2xl bg-red-100 p-3 md:p-5 text-xs md:text-sm text-red-600">
+            Unable to load projects
+          </p>
+        ) : (
+          <div className="flex h-48 md:h-[270px] flex-col gap-2 md:gap-3 overflow-y-auto pr-2 md:pr-4 scrollbar-blue">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                active={selectedProject?.id === project.id}
+                onSelect={setSelectedProject}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
