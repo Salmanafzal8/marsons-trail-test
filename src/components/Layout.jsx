@@ -27,7 +27,7 @@ export default function Layout({ children }) {
         <main className="flex-1 flex flex-col overflow-hidden">
           <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
 
-          <div className="flex-1 overflow-y-auto">{children}</div>
+          <div className="flex-1 flex flex-col overflow-hidden">{children}</div>
         </main>
       </div>
 

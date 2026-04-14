@@ -55,26 +55,28 @@ export default function ProjectsPanel() {
   const { projects, selectedProject, setSelectedProject, loading, error } =
     useAppContext();
   return (
-    <section className="min-h-4 overflow-hidden rounded bg-white p-2">
-      <div className="mb-4 md:mb-2 ">
+    <section className="h-full flex flex-col overflow-hidden rounded bg-white p-2">
+      <div className="mb-4 md:mb-2 shrink-0">
         <h3 className="text-lg md:text-xl font-bold text-[#0088CC] tracking-tight uppercase">
           Projects
         </h3>
       </div>
-      <div className="space-y-3 md:space-y-4 overflow-hidden">
+      <div className="flex-1 space-y-3 md:space-y-4 overflow-hidden flex flex-col">
         {loading.projects ? (
-          Array.from({ length: 4 }).map((_, index) => (
-            <div
-              key={index}
-              className="h-20 md:h-24 rounded-lg md:rounded-2xl bg-gray-200 animate-pulse"
-            />
-          ))
+          <div className="flex-1 space-y-3 md:space-y-4">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-20 md:h-24 rounded-lg md:rounded-2xl bg-gray-200 animate-pulse"
+              />
+            ))}
+          </div>
         ) : error.projects ? (
           <p className="rounded-lg md:rounded-2xl bg-red-100 p-3 md:p-5 text-xs md:text-sm text-red-600">
             Unable to load projects
           </p>
         ) : (
-          <div className="flex h-48 md:h-[270px] flex-col gap-2 md:gap-3 overflow-y-auto pr-2 md:pr-4 scrollbar-blue">
+          <div className="flex-1 flex flex-col gap-2 md:gap-3 overflow-y-auto pr-2 md:pr-4 scrollbar-blue">
             {projects.map((project) => (
               <ProjectCard
                 key={project.id}
