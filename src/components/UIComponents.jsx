@@ -23,7 +23,7 @@ export const Button = ({
   ...props
 }) => {
   const baseClass =
-    "rounded-2xl px-6 py-3 text-sm font-bold transition disabled:cursor-not-allowed";
+    "rounded-2xl px-6 py-3 text-sm font-bold cursor-pointer transition disabled:cursor-not-allowed";
   const variants = {
     primary: "bg-blue-500 text-white hover:bg-blue-600 disabled:bg-gray-400",
     secondary:

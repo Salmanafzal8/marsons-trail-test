@@ -18,7 +18,8 @@ export function AppProvider({ children }) {
   const [projects, setProjects] = useState([]);
   const [leaderboard, setLeaderboard] = useState([]);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [activeMenu, setActiveMenu] = useState("overview");
+  const [activeMenu, setActiveMenu] = useState("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState({
     user: false,
@@ -93,6 +94,12 @@ export function AppProvider({ children }) {
     },
     [selectedProject],
   );
+
+  useEffect(() => {
+    if (!successMessage) return;
+    const t = setTimeout(() => setSuccessMessage(""), 3000);
+    return () => clearTimeout(t);
+  }, [successMessage]);
   const value = useMemo(
     () => ({
       user,
@@ -100,12 +107,14 @@ export function AppProvider({ children }) {
       leaderboard,
       selectedProject,
       activeMenu,
+      sidebarOpen,
       notes,
       loading,
       error,
       successMessage,
       setSelectedProject,
       setActiveMenu,
+      setSidebarOpen,
       submitNote,
     }),
     [
@@ -116,6 +125,7 @@ export function AppProvider({ children }) {
       notes,
       projects,
       selectedProject,
+      sidebarOpen,
       successMessage,
       submitNote,
       user,
@@ -123,6 +133,8 @@ export function AppProvider({ children }) {
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
+
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAppContext() {
   return useContext(AppContext);
 }

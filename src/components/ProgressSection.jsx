@@ -2,7 +2,6 @@ import { useAppContext } from "../context/AppContext";
 
 export default function ProgressSection() {
   const { user } = useAppContext();
-  // const progress = user?.progress || 0;
 
   const startXP = 500;
   const endXP = 800;
@@ -21,20 +20,55 @@ export default function ProgressSection() {
           </div>
         </div>
         <div className="flex-1 min-w-0">
+          <style>{`
+    @keyframes stripeSlide {
+      0% { background-position: 0 0; }
+      100% { background-position: 48px 0; }
+    }
+    @keyframes fillIn {
+      from { width: 0%; }
+      to { width: ${Math.min(progress, 100)}%; }
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateX(50%) translateY(0px); }
+      50% { transform: translateX(50%) translateY(-4px); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 6px 2px rgba(251,191,36,0.4); }
+      50% { box-shadow: 0 0 16px 6px rgba(251,191,36,0.75); }
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateX(50%) translateY(-10px); }
+      to   { opacity: 1; transform: translateX(50%) translateY(0px); }
+    }
+    .stripe-bar {
+      animation:
+        fillIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+        stripeSlide 0.6s linear infinite,
+        glowPulse 2s ease-in-out infinite;
+      background-size: 48px 100%;
+    }
+    .tooltip-bob {
+      animation:
+        fadeSlideDown 0.8s ease 1s both,
+        floatBob 2.5s ease-in-out 1.8s infinite;
+    }
+  `}</style>
+
           <div className="relative h-10 w-full rounded-full bg-blue-200/50 p-1">
             <div
-              className="h-full rounded-full transition-all duration-1000 relative"
+              className="h-full rounded-full relative stripe-bar"
               style={{
                 width: `${Math.min(progress, 100)}%`,
                 backgroundImage:
                   "repeating-linear-gradient(110deg, #FCD34D 0px, #FCD34D 12px, #FBBF24 12px, #FBBF24 24px)",
               }}
             >
-              <div className="absolute -top-11 right-0 translate-x-1/2 flex flex-col items-center z-10">
-                <div className="bg-white text-blue-500 text-xs font-bold px-3 py-1 rounded-lg shadow-md whitespace-nowrap">
+              <div className="absolute -top-11 right-0 flex flex-col items-center z-20 tooltip-bob">
+                <div className="bg-white mt-1 text-blue-500 text-xs font-bold px-3 py-1 rounded-lg shadow-md whitespace-nowrap">
                   {currentXP} XP
                 </div>
-                <div className="p-0.5 bg-white rounded-full mb-2">
+                <div className="rounded-full p-1 bg-white">
                   <div className=" w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center shadow-md">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +93,7 @@ export default function ProgressSection() {
               {startXP} XP
             </div>
 
-            <div className="absolute right-6 top-2 text-gray-600 font-black text-sm opacity-60">
+            <div className="absolute right-6 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-600">
               {endXP} XP
             </div>
           </div>
